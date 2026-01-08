@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> | ಕರ್ನಾಟಕ ಸರ್ಕಾರ ರೇಷ್ಮೆ ಇಲಾಖೆ | </title>
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="{% static 'path/to/font-awesome/css/font-awesome.min.css'%}">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="{% static 'plugins/fontawesome-free/css/all.min.css' %}">
+  <!-- Ionicons -->
+  <link rel="stylesheet" href=" {% static 'https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css' %} ">
+  <!-- Tempusdominus Bootstrap 4 -->
+  <link rel="stylesheet" href="{%static 'plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css'%}">
+  <!-- iCheck -->
+  <link rel="stylesheet" href="{% static 'plugins/icheck-bootstrap/icheck-bootstrap.min.css' %}">
+  <!-- JQVMap -->
+  <link rel="stylesheet" href="{% static 'plugins/jqvmap/jqvmap.min.css' %}">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="{% static 'dist/css/adminlte.min.css' %}">
+  <!-- overlayScrollbars -->
+  <link rel="stylesheet" href=" {% static 'plugins/overlayScrollbars/css/OverlayScrollbars.min.css' %} ">
+  <!-- Daterange picker -->
+  <link rel="stylesheet" href=" {% static 'plugins/daterangepicker/daterangepicker.css' %} ">
+  <!-- summernote -->
+  <link rel="stylesheet" href=" {% static 'plugins/summernote/summernote-bs4.min.css' %} ">
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+  <!-- Navbar -->
+  <nav class="main-header navbar navbar-expand navbar-light navbar-dark">
+    <!-- Left navbar links -->
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="{% static '#' %}" role="button"><i class="fas fa-bars"></i></a>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a href=" {% url 'index' %} " class="nav-link">ಮುಖ್ಯ ಪುಟ</a>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a href=" {% url 'quality_check' %} " class="nav-link">ಕೋಕೂನ್ ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆ</a>
+      </li>
+    </ul>
+
+    <!-- Right navbar links -->
+    <ul class="navbar-nav ml-auto">
+    {% comment %} <li class="nav-item d-none d-sm-inline-block ml-auto">
+        <a href=" {% url 'user_logout' %} " class="nav-link mr-2 mt-2 badge badge-warning"><i class="fa fa-sign-out-alt mt-2" aria-hidden="true" style="font-size:15px;color:#E6E6FF"></i></a>
+      </li> {% endcomment %}
+    </ul>
+  </nav>
+  <!-- /.navbar -->
+
+  <!-- Main Sidebar Container -->
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Sidebar user panel (optional) -->
+      <div class="user-panel mt-1 pb-1 mb-3 d-flex">
+        {% comment %} <div class="image">
+          <img src=" {% static 'dist/img/avatar.png' %} " class="img-circle elevation-2" alt="User Image">
+        </div> {% endcomment %}
+        <div class="info">
+          <a class="">{{request.user.first_name}} {{request.user.last_name}}</a>
+          <a href=" {% url 'user_logout' %} " class="nav-link mr-2  ml-1 badge badge-warning mb-1 pb-1 bt-1"><i class="fa fa-sign-out-alt" aria-hidden="true" style="font-size:18px;color:#E6E6FF"></i></a>
+        </div>
+      </div>
+
+
+      <!-- Sidebar Menu -->
+      <nav class="mt-1">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+          <li class="nav-item menu-open">
+            <a href="{% static '#' %}" class="nav-link active">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>
+                ಎಲ್ಲಾ ನೋಂದಣಿ ನಮೂನೆ
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href=" {% url 'index' %} " class="nav-link">
+                  <i class="fa fa-home nav-icon"></i>
+                  <p>ಮುಖ್ಯ ಪುಟ</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href=" {% url 'registration' %} " class="nav-link">
+                  <i class="fa fa-user-circle nav-icon"></i>
+                  <p>ಹೊಸ ರೈತರ ನೋಂದಣಿ</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href=" {% url 'Form2' %} " class="nav-link">
+                  <i class="fa fa-truck nav-icon"></i>
+                  <p>ಆಂಡಿಪುಂಜ್/ಚಾಕಿ ಹಂಚಿಕೆ ನೋಂದಣಿ</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href=" {% url 'Form3' %} " class="nav-link">
+                  <i class="fa fa-cart-plus nav-icon" nav-icon></i>
+                  <p>ನಿಧಿ ಉತ್ಪಾದನೆ ಮಾರಾಟ ನೋಂದಣಿ</p>
+                </a>
+              </li>
+
+                <li class="nav-item">
+                <a href=" {% url 'Form4' %} " class="nav-link">
+                  <i class="fa fa-user nav-icon" area-hidden="true"></i>
+                  <p>ನಿಧಿ ಅನುದಾನ ವಿತರಣೆ ನೋಂದಣಿ</p>
+                </a>
+              </li>
+
+            </ul>
+          </li>
+          <li class="nav-item menu-open">
+            <a href="" class="nav-link active">
+              <i class="nav-icon fas fa-table"></i>
+              <p>
+                ಮಾಹಿತಿ ವರದಿ
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href=" {% url 'report_reg_all' %} " class="nav-link">
+                  <i class="fa fa-tag nav-icon"></i>
+                  <p>ಎಲ್ಲಾ ವರದಿ</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+         
+        </ul>
+      </nav>
+      <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+  </aside>
+      <!-- Content Wrapper. Contains page content -->
+      <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+          <div class="container-fluid">
+            <form action=" {% url 'Form4' %} " method="post">
+            {% csrf_token %}
+            <div class="row mb-2">
+              <div class="col-sm-6">
+                <h1><b></b></h1>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                  <li class="breadcrumb-item">
+                    <a href=" {% url 'index' %} ">Home</a>
+                  </li>
+                  <li class="breadcrumb-item active">ನಿಧಿ ಅನುದಾನ ವಿತರಣೆ ನೋಂದಣಿ ನಮೂನೆ </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <!-- /.container-fluid -->
+        </section>
+        
+        <!-- Main content -->
+        <section class="content">
+          <div class="container-fluid">
+                {% if messages %} {% include 'message_alert.html' %} {% endif %}
+
+            <!-- /.card 2 Start -->
+            <div class="card card-primary">
+              <div class="card-header">
+                <h2 class="card-title"><b>ನಿಧಿ ಅನುದಾನ ವಿತರಣೆ ನೋಂದಣಿ ನಮೂನೆ</b></h2>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-12">
+                    <div class="row">
+                          <div class="col-12 col-md-3">
+                          <label for="Reg_no">ರೈತರ ನೋಂದಣಿ ಸಂಖ್ಯೆ</label>
+                          <div class="form-group">
+                            <select
+                              class="form-control select2bs4"
+                              data-placeholder="Select a type"
+                              style="width: 100%"
+                              id="Reg_no"
+                              name="Reg_no"
+                              required
+                            >
+                              <option  disabled selected>ರೈತರ ನೋಂದಣಿ ಸಂಖ್ಯೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</option>
+                              {% for results in reg_no %}
+                              <option>{{ results.id }}</option>
+                              {% endfor %}
+                            </select>
+                          </div>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                    <div class="row">
+                      <div class="col-12 col-md-3">
+                        <label for="cells_weight"
+                          >ಕೆಜಿಯಲ್ಲಿ ಉತ್ತಮ ಕೋಶಗಳ ತೂಕ.</label
+                        >
+                        <input type="text" class="form-control" id="cells_weight" name="cells_weight" required disabled />
+                      </div>
+                      <div class="col-md-1"></div>
+                        <div class="col-12 col-md-3">
+                        <label for="rate_per_kg_gram"
+                          >ಉತ್ತಮ ಜೀವಕೋಶಗಳ ಪ್ರತಿ ಕೆಜಿ ದರ.</label
+                        >
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="rate_per_kg_gram"
+                          name="rate_per_kg_gram"
+                          required
+                          disabled
+                        />
+                      </div>
+                      <div class="col-md-1"></div>
+                      <div class="col-12 col-md-3">
+                          <label for="ovipositor_number">ಅಂಡಾಣು ಸಂಖ್ಯೆ</label>
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="ovipositor_number"
+                            name="ovipositor_number"
+                            required
+                            disabled
+                          />
+                        </div>
+                    </div>
+                    <br />
+
+                    <div class="row">
+                      <div class="col-12 col-md-3">
+                        <label #id="single_amount" for="Average_Production_Kg_Gram">ಸರಾಸರಿ ಉತ್ಪಾದನೆ ಕೆಜಿ</label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="s_Average_Production_Kg_Gram"
+                          name="s_Average_Production_Kg_Gram"
+                          disabled
+                        />
+                        <input
+                          type="hidden"
+                          class="form-control"
+                          id="Average_Production_Kg_Gram"
+                          name="Average_Production_Kg_Gram"
+                        />
+                      </div>
+                      <div class="col-md-1"></div>
+                      <div class="col-12 col-md-3">
+                        <label  #id="single_amount" for="grants_eligible_cells_weight_kg_gram">ಸಬ್ಸಿಡಿ ಕಂಟೇನರ್ ತೂಕ ಕೆ.ಜಿ.</label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="s_grants_eligible_cells_weight_kg_gram"
+                          name="s_grants_eligible_cells_weight_kg_gram"
+                          disabled
+                        />
+                        <input
+                          type="hidden"
+                          class="form-control"
+                          id="grants_eligible_cells_weight_kg_gram"
+                          name="grants_eligible_cells_weight_kg_gram"
+                        />
+                      </div>
+                       <div class="col-md-1"></div>
+                         <div class="col-12 col-md-3">
+                        <label  id="single_amount" for="Payable_Grant_Amount_Rs">ಪಾವತಿಸಬೇಕಾದ ಅನುದಾನದ ಮೊತ್ತ ರೂ.</label>
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="s_Payable_Grant_Amount_Rs"
+                          name="s_Payable_Grant_Amount_Rs"
+                          disabled
+                        />
+                        <input
+                          type="hidden"
+                          class="form-control"
+                          id="Payable_Grant_Amount_Rs"
+                          name="Payable_Grant_Amount_Rs"
+                        />
+                      </div>
+                    </div>
+                    <br>
+                    <br>
+                    <div class="row">
+                      <div class="col-md-5"></div>
+                       <div class="col-12 col-md-1">
+                          <input type="button" class="btn btn-block btn-info" id="calculate" value="Calculate">
+                       </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- /.card 2 -->
+            <br />
+            <div class="row">
+              <div class="col-md-5"></div>
+              <div class="col-md-1">
+                <input type="submit" class="btn btn-block btn-success" value="ಪ್ರಯತ್ನಗಳನ್ನು ಮಾಡಿ">
+              </div>
+              <div class="col-md-1"></div>
+              <br>
+              <div class="col-md-1">
+                <input type="reset" class="btn btn-block btn-danger" value="ರದ್ದುಗೊಳಿಸಲಾಗುತ್ತದೆ">
+              </div>
+            </div>
+            </form>
+            <br />
+            <br />
+          </div>
+        </section>
+      </div>
+
+      <!--Footer Start-->
+
+
+      <!-- Control Sidebar -->
+      <aside class="control-sidebar control-sidebar-dark">
+        <!-- Control sidebar content goes here -->
+      </aside>
+      <!-- /.control-sidebar -->
+    </div>
+    <!-- ./wrapper -->
+
+    <!-- jQuery -->
+    <script src=" {% static 'plugins/jquery/jquery.min.js' %} "></script>
+    <script>
+
+    </script>
+    <!-- Select2 -->
+    <script src=" {% static 'plugins/select2/js/select2.full.min.js' %} "></script>
+    <!-- Bootstrap; 4 -->
+    <script src=" {% static 'plugins/bootstrap/js/bootstrap.bundle.min.js' %} "></script>
+    <!-- bs-custom-file-input -->
+    <script src=" {% static 'plugins/bs-custom-file-input/bs-custom-file-input.min.js' %} "></script>
+    <!-- AdminLTE App -->
+    <script src=" {% static 'dist/js/adminlte.js'  %} "></script>
+    <!-- AdminLTE for demo purposes -->
+    <script src=" {% static 'dist/js/demo.js'  %} "></script>
+    <script>
+   setTimeout(function(){
+      if($('#msg').length>0){
+        $('#msg').remove();
+      }
+  }, 5000)
+  </script>
+  <script>
+    $("#Reg_no").change(function() {
+      var id = $("#Reg_no").val().trim();
+      $.get('/get_form4/'+id, function(data) {
+        $("#ovipositor_number").val(data.a_count);
+        $("#cells_weight").val(data.good_kosh_kg);
+        $("#rate_per_kg_gram").val(data.good_kosh_rate);
+      });
+    });
+    $("#calculate").click(function(){
+       var col_14 = $("#cells_weight").val();
+       var col_16 = $("#rate_per_kg_gram").val();
+       var col_6 = $("#ovipositor_number").val();
+       var col_21 = $("#Average_Production_Kg_Gram").val();
+       var col_22 = $("#grants_eligible_cells_weight_kg_gram").val();
+
+       var avg = ((col_14*100)/col_6).toFixed(2);
+        if(avg>55 && col_16<300 && col_6<= 800)
+       {
+          $("#s_grants_eligible_cells_weight_kg_gram").val(col_14);
+          $("#grants_eligible_cells_weight_kg_gram").val(col_14);
+          col_22 = col_14;
+       }
+       else
+       {
+          $("#s_grants_eligible_cells_weight_kg_gram").val(0);
+          $("#grants_eligible_cells_weight_kg_gram").val(0);
+       }
+
+       var subsidy_amt =col_22*50;
+
+       $("#s_Average_Production_Kg_Gram").val(avg);
+       $("#Average_Production_Kg_Gram").val(avg);
+       $("#s_Payable_Grant_Amount_Rs").val(subsidy_amt);
+       $("#Payable_Grant_Amount_Rs").val(subsidy_amt);
+    });
+
+
+  </script>
+  </body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> | ಕರ್ನಾಟಕ ಸರ್ಕಾರ ರೇಷ್ಮೆ ಇಲಾಖೆ | </title>
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="{% static 'path/to/font-awesome/css/font-awesome.min.css'%}">
+  <link rel="stylesheet" href=" {% static 'https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback' %} ">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="{% static 'plugins/fontawesome-free/css/all.min.css' %}">
+  <!-- Ionicons -->
+  <link rel="stylesheet" href=" {% static 'https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css' %} ">
+  <!-- Tempusdominus Bootstrap 4 -->
+  <link rel="stylesheet" href="{%static 'plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css'%}">
+  <!-- iCheck -->
+  <link rel="stylesheet" href="{% static 'plugins/icheck-bootstrap/icheck-bootstrap.min.css' %}">
+  <!-- JQVMap -->
+  <link rel="stylesheet" href="{% static 'plugins/jqvmap/jqvmap.min.css' %}">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="{% static 'dist/css/adminlte.min.css' %}">
+  <!-- overlayScrollbars -->
+  <link rel="stylesheet" href=" {% static 'plugins/overlayScrollbars/css/OverlayScrollbars.min.css' %} ">
+  <!-- Daterange picker -->
+  <link rel="stylesheet" href=" {% static 'plugins/daterangepicker/daterangepicker.css' %} ">
+  <!-- summernote -->
+  <link rel="stylesheet" href=" {% static 'plugins/summernote/summernote-bs4.min.css' %} ">
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+  <!-- Navbar -->
+  <nav class="main-header navbar navbar-expand navbar-light navbar-dark">
+    <!-- Left navbar links -->
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="{% static '#' %}" role="button"><i class="fas fa-bars"></i></a>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a href=" {% url 'index' %} " class="nav-link">ಮುಖ್ಯ ಪುಟ</a>
+      </li>
+      <li class="nav-item d-none d-sm-inline-block">
+        <a href=" {% url 'quality_check' %} " class="nav-link">ಕೋಕೂನ್ ಗುಣಮಟ್ಟ ಪರಿಶೀಲನೆ</a>
+      </li>
+    </ul>
+
+    <!-- Right navbar links -->
+    <ul class="navbar-nav ml-auto">
+    {% comment %} <li class="nav-item d-none d-sm-inline-block ml-auto">
+        <a href=" {% url 'user_logout' %} " class="nav-link mr-2 mt-2 badge badge-warning"><i class="fa fa-sign-out-alt mt-2" aria-hidden="true" style="font-size:15px;color:#E6E6FF"></i></a>
+      </li> {% endcomment %}
+    </ul>
+  </nav>
+  <!-- /.navbar -->
+
+  <!-- Main Sidebar Container -->
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Sidebar user panel (optional) -->
+      <div class="user-panel mt-1 pb-1 mb-3 d-flex">
+        {% comment %} <div class="image">
+          <img src=" {% static 'dist/img/avatar.png' %} " class="img-circle elevation-2" alt="User Image">
+        </div> {% endcomment %}
+        <div class="info">
+          <a class="">{{request.user.first_name}} {{request.user.last_name}}</a>
+          <a href=" {% url 'user_logout' %} " class="nav-link mr-2  ml-1 badge badge-warning mb-1 pb-1 bt-1"><i class="fa fa-sign-out-alt" aria-hidden="true" style="font-size:18px;color:#E6E6FF"></i></a>
+        </div>
+      </div>
+
+
+      <!-- Sidebar Menu -->
+      <nav class="mt-1">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+          <li class="nav-item menu-open">
+            <a href="" class="nav-link active">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>
+
+                ಎಲ್ಲಾ ನೋಂದಣಿ ನಮೂನೆ
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+            {% if not active %}
+              <li class="nav-item">
+                <a href=" {% url 'index' %} " class="nav-link">
+                  <i class="fa fa-home nav-icon"></i>
+                  <p>ಮುಖ್ಯ ಪುಟ</p>
+                </a>
+              </li>
+              {% endif %}
+              <li class="nav-item">
+                <a href=" {% url 'registration' %} " class="nav-link">
+                  <i class="fa fa-user-circle nav-icon"></i>
+                  <p>ಹೊಸ ರೈತರ ನೋಂದಣಿ</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href=" {% url 'Form2' %} " class="nav-link">
+                  <i class="fa fa-truck nav-icon"></i>
+                  <p>ಅಂಡಾಣು/ಚಾಕಿ ಹಂಚಿಕೆ ನೋಂದಣಿ</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href=" {% url 'Form3' %} " class="nav-link">
+                  <i class="fa fa-cart-plus nav-icon" nav-icon></i>
+                  <p>ನಿಧಿ ಉತ್ಪಾದನೆ ಮಾರಾಟ ನೋಂದಣಿ</p>
+                </a>
+              </li>
+
+                <li class="nav-item">
+                <a href=" {% url 'Form4' %} " class="nav-link">
+                  <i class="fa fa-user nav-icon" area-hidden="true"></i>
+                  <p>ನಿಧಿ ಅನುದಾನ ವಿತರಣೆ ನೋಂದಣಿ</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item menu-open">
+            <a href="" class="nav-link active">
+              <i class="nav-icon fas fa-table"></i>
+              <p>
+                ಮಾಹಿತಿ ವರದಿ
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href=" {% url 'report_reg_all' %} " class="nav-link">
+                  <i class="fa fa-tag nav-icon"></i>
+                  <p>ಎಲ್ಲಾ ವರದಿ</p>
+                </a>
+              </li>
+
+            </ul>
+          </li>
+         
+        </ul>
+      </nav>
+      <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+  </aside>
+
+  <!-- Content Wrapper. Contains page content -->
+                            
+
+                        {% block body %}
+                        {% if messages%}
+                                {% include 'message_alert.html' %}
+                            {% endif %}
+                        {% endblock body %}
+                        
+                        
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </section>
+          <!-- right col -->
+        </div>
+        <!-- /.row (main row) -->
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+
+
+  <!-- Control Sidebar -->
+  <aside class="control-sidebar control-sidebar-dark">
+    <!-- Control sidebar content goes here -->
+  </aside>
+  <!-- /.control-sidebar -->
+</div>
+<!-- ./wrapper -->
+
+<!-- jQuery -->
+<script src=" {% static 'plugins/jquery/jquery.min.js' %} "></script>
+<!-- jQuery UI 1.11.4 -->
+<script src=" {% static 'plugins/jquery-ui/jquery-ui.min.js' %} "></script>
+<!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
+<script>
+  $.widget.bridge('uibutton', $.ui.button)
+</script>
+<!-- Bootstrap; 4 -->
+<script src=" {% static 'plugins/bootstrap/js/bootstrap.bundle.min.js' %} "></script>
+<!-- ChartJS -->
+<script src=" {% static 'plugins/chart.js/Chart.min.js' %} "></script>
+<!-- Sparkline -->
+<script src=" {% static  'plugins/sparklines/sparkline.js' %} "></script>
+<!-- JQVMap -->
+<script src=" {% static 'plugins/jqvmap/jquery.vmap.min.js' %} "></script>
+<script src=" {% static 'plugins/jqvmap/maps/jquery.vmap.usa.js'  %} "></script>
+<!-- jQuery Knob Chart -->
+<script src=" {% static 'plugins/jquery-knob/jquery.knob.min.js' %} "></script>
+<!-- daterangepicker -->
+<script src=" {% static 'plugins/moment/moment.min.js'  %} "></script>
+<script src=" {% static 'plugins/daterangepicker/daterangepicker.js' %} "></script>
+<!-- Tempusdominus Bootstrap 4 -->
+<script src=" {% static 'plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js' %} "></script>
+<!-- Summernote -->
+<script src=" {% static 'plugins/summernote/summernote-bs4.min.js' %} "></script>
+<!-- overlayScrollbars -->
+<script src=" {% static 'plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js' %} "></script>
+<!-- AdminLTE App -->
+<script src=" {% static 'dist/js/adminlte.js'  %} "></script>
+<!-- AdminLTE for demo purposes -->
+<script src=" {% static 'dist/js/demo.js'  %} "></script>
+<!-- AdminLTE dashboard demo (This is only for demo purposes) -->
+<script src=" {% static 'dist/js/pages/dashboard.js' %} "></script>
+<script>
+  setTimeout(function(){
+      if($('#msg').length>0){
+        $('#msg').remove();
+      }
+  }, 10000)
+</script>
+<script>
+  $("#Reg_no").change(function () {
+    var id = $("#Reg_no").val().trim();
+    $.get("/get_form1/" + id, function (data) {
+      $("#name").val(data.farmer_name);
+      $("#address").val(data.address);
+      $("#village").val(data.village);
+      $("#taluka").val(data.taluka);
+      $("#district").val(data.district);
+      $("#state").val(data.state);
+      $("#plant_area").val(data.area);
+      $("#plant_year").val(data.year);
+    });
+  });
+
+  
+</script>
+<script>
+  $(function () {
+    $("#example1").DataTable({
+      "responsive": true, "lengthChange": false, "autoWidth": false,
+      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+    }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
+    $('#example2').DataTable({
+      "paging": true,
+      "lengthChange": false,
+      "searching": false,
+      "ordering": true,
+      "info": true,
+      "autoWidth": false,
+      "responsive": true,
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+
+{% extends 'master.html' %}
+{% block body %}
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0"></h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="">Home</a></li>
+              <li class="breadcrumb-item active">ಎಲ್ಲಾ ರೈತರ ನೋಂದಣಿ ವಿವರಗಳು</li>
+            </ol>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+        
+  <!-- Main content -->
+      <section class="content">
+          <div class="container-fluid">
+    {% if messages %}
+            {% include 'message_alert.html' %}
+        {% endif %}
+
+            <div class="card card-primary">
+              <div class="card-header">
+                <h2 class="card-title"><b>ಎಲ್ಲಾ ರೈತರ ನೋಂದಣಿ ವಿವರಗಳು</b></h2>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-12">
+                    <form method="POST" action="{% url 'index' %}">
+                      {% csrf_token %}
+                    <div class="row">
+                      <div class="col-12 col-md-3">
+                        <div class="input-group input-group-sm">
+                          <input
+                            type="text"
+                            placeholder=" Enter Registration Number"
+                            class="form-control"
+                            name="search"
+                            id="farmer_search"
+                            required
+                          />
+                          <span class="input-group-append">
+                            <input
+                              type="submit"
+                              value="Search"
+                              class="btn btn-success btn-flat"
+                            />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    </form>
+                    <br />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 1 End-->
+          </div>
+
+          <br>
+          <!--Table Row-->
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                {% comment %} <div class="card-header bg-light">
+                  <h3 class="card-title">
+                    ಎಲ್ಲಾ ರೈತರ ನೋಂದಣಿ ವಿವರಗಳು
+                  </h3>
+                </div> {% endcomment %}
+                <!-- /.card-header -->
+                <div class="card-body table-responsive p-0">
+                  <table class="table table-hover text-nowrap">
+                    <thead>                 
+                      <tr class="table-primary">
+                         <th scope="row">ನೋಂದಣಿ ಸಂಖ್ಯೆ</th>
+                        <th>ಕೃಷಿ ದೋಣಿ</th>
+                        <th>ಶೇತ್ಕಾರ್ಯಚ ಪತ್ರ</th>
+                        <th>ಗ್ರಾಮ</th>
+                        <th>ತಾಲೂಕು</th>
+                        <th>ಜಿಲ್ಲೆ</th>
+                        <th>ತುಟಿ ನೆಡುವ ಪ್ರದೇಶ ಎಕರೆ</th>
+                        <th>ತುಟ್ಟಿ ನೆಟ್ಟ ವರ್ಷ</th>
+                        <th class="text-center">ಕ್ರಮ</th>
+                        
+                      </tr>
+                      
+                    </thead>
+                    <tbody>
+                      {% if data %}
+                        {% for farmer in data %}
+                      <tr>
+                        <td> {{farmer.id}} </td>
+                        <td> {{farmer.farmer_name}} </td>
+                        <td>{{farmer.address}}</td>
+                        <td>{{farmer.village}}</td>
+                        <td>{{farmer.taluka}}</td>
+                        <td>{{farmer.district}}</td>
+                        <td>{{farmer.area}}</td>
+                        <td>{{farmer.year}}</td>
+                        
+                        <td>
+                          <a href="{% url 'update_farmer' farmer.id %}" class="btn btn-info btn-sm btn-inline">ನವೀಕರಿಸಿ</a>
+                            <form method="POST" action="{% url 'delete_farmer' farmer.id %}" class="d-inline">
+                              {% csrf_token %}
+                                <input type="submit" class="btn btn-danger btn-sm btn-inline" value="ತೆಗೆದುಹಾಕಿ">
+                            </form>
+                        </td>
+                      {% endfor %}
+                      {% elif farmers %}
+                        {% for farmer in farmers %}
+                      <tr>
+                        <td> {{farmer.id}} </td>
+                        <td> {{farmer.farmer_name}} </td>
+                        <td>{{farmer.address}}</td>
+                        <td>{{farmer.village}}</td>
+                        <td>{{farmer.taluka}}</td>
+                        <td>{{farmer.district}}</td>
+                        <td>{{farmer.area}}</td>
+                        <td>{{farmer.year}}</td>
+                        
+                        <td>
+                        <a href="{}" class="btn btn-info btn-sm">ನವೀಕರಿಸಿ</a>
+                        <form method="POST" action="{}" class="d-inline">
+                        {% csrf_token %}
+                        <input type="submit" class="btn btn-danger btn-sm btn-inline" value="ತೆಗೆದುಹಾಕಿ">
+                        </form>
+                        </td>
+                        {% comment %} <td>
+                        <form class="d-inline" action=" " method="post">
+                          {% csrf_token %}
+                          <input type="submit" class="btn btn-danger btn-sm" value="Delete">
+                        </form>
+                        </td> {% endcomment %}
+                      </tr>
+                      {% endfor %}
+
+                      {% else %}
+                      <tr class="text text-danger bg-danger">
+                        <td> No Record found !</td>
+                        <td> </td>
+                        <td> </td>
+                        <td> </td>
+                        <td> </td>
+                        <td> </td>
+                        <td> </td>
+                        <td> </td>
+                        <td> </td>
+                      </tr>
+                      {% endif %}                      
+                    </tbody>
+                  </table>
+                </div>
+      <!-- /.card-body -->
+              </div>
+              <!-- /.card -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+          <!-- Card 1 End-->
+        </div>
+    </section>
+</div>
+{% endblock body %}
+
+
+
+

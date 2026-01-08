@@ -1,0 +1,227 @@
+{% extends 'master.html' %}
+
+{% block body %}
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0 text-info"></h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="">Home</a></li>
+              <li class="breadcrumb-item active">ವೈಯಕ್ತಿಕ ರೈತರ ವಿವರಗಳು</li>
+            </ol>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+
+  <!-- Main content -->
+      <section class="content">
+        <div class="container-fluid">
+            {% if messages %}
+                {% include 'message_alert.html' %}
+            {% endif %}
+
+            <!-- Report Data Table-->
+
+            <div class="card card-primary">
+              <div class="card-header">
+                <h2 class="card-title"><b>ವೈಯಕ್ತಿಕ ರೈತರ ವಿವರಗಳು</b></h2>
+              </div>
+              <!-- /.card-header -->
+              {% if not data%}
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-12">
+                    <form method="POST" action="{% url 'report_indvidual' %}">
+                      {% csrf_token %}
+                    <div class="row no-print">
+                      <div class="col-12 col-md-3">
+                        <div class="input-group input-group-sm">
+                          <input
+                            type="text"
+                            placeholder=" Enter Registration Number"
+                            class="form-control no-print"
+                            name="search"
+                            id="farmer_search"
+                            required
+                          />
+                          <span class="input-group-append no-print">
+                            <input
+                              type="submit"
+                              value="Search"
+                              class="btn btn-primary btn-flat"
+                            />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    {% elif data %}
+                    <div class="row mt-5">
+                      <div class="col-12">
+                        <div class="card">
+                          <div class="card-header bg-light">
+                           
+                            <h3 class="card-title text-bold">
+                               ರೈತರ ನೋಂದಣಿ ವಿವರಗಳು
+                            </h3>
+                           
+                          </div>
+                          <!-- /.card-header -->
+                          <div class="card-body table table-responsive">
+                            <table class="table text table-borderless">
+                                <tr>
+                                  <th>ನೋಂದಣಿ ಸಂಖ್ಯೆ</th>
+                                  <th>ಕೃಷಿ ದೋಣಿ</th>
+                                  <th>ಶೇತ್ಕಾರ್ಯಾಚ ಪತ್ರ</th>
+                                  <th>ಗ್ರಾಮ</th>
+                                </tr>
+                                {% for farm_data in data %}
+                                <tr>
+                                  <td> {{farm_data.id}} </td>
+                                  <td> {{farm_data.farmer_name}} </td>
+                                  <td>{{farm_data.address}}</td>
+                                  <td>{{farm_data.village}}</td>
+                                </tr>{% endfor %}
+                                  <tr>
+                                    <th>ತಾಲೂಕು</th>
+                                    <th>ಜಿಲ್ಲೆ</th>
+                                    <th>ತುಟಿ ನೆಡುವ ಪ್ರದೇಶ ಎಕರೆ</th>
+                                    <th>ತುಟ್ಟಿ ನೆಟ್ಟ ವರ್ಷ</th>
+                                  </tr>
+                                  {% for farm_data in data %}
+                                  <tr>
+                                    <td>{{farm_data.taluka}}</td>
+                                    <td>{{farm_data.district}}</td>
+                                    <td>{{farm_data.area}}</td>
+                                    <td>{{farm_data.year}}</td>
+                                  </tr>{% endfor %}
+                            </table>
+                          </div>
+                        </div>
+                        <!-- /.card -->
+                        <div class="row">
+                      <div class="col-12">
+                        <div class="card">
+                          <div class="card-header bg-light">
+                            <h3 class="card-title text-bold">
+                               ಮೊಟ್ಟೆಯ ದ್ರವ್ಯರಾಶಿ ವಿತರಣೆ ವಿವರಗಳು
+                            </h3>
+                          </div>
+                          <!-- /.card-header -->
+                          <div class="card-body table table-responsive">
+                            <table class="table text table-borderless">
+                                <tr>
+                                  <th>ಗ್ರೆನಾಚ್ ದೋಣಿ</th>
+                                  <th>ಮೊಟ್ಟೆಯ ದ್ರವ್ಯರಾಶಿ ರಶೀದಿ ಸಂಖ್ಯೆ</th>
+                                  <th>ದಿನಾಂಕ</th>
+                                  <th>ಅಂಡಾಣು ಜಾತಿ</th>
+                                </tr>
+                                {% for farm_data in form2_match %}
+                                <tr>
+                                  <td> {{farm_data.Grenege_name}} </td>
+                                  <td> {{farm_data.Andipunjpavati_no}} </td>
+                                  <td>{{farm_data.date}}</td>
+                                  <td>{{farm_data.Andipunj_jaat}}</td>
+                                </tr>{% endfor %}
+                                  <tr>
+                                    <th>ಅಂಡಾಣು संख्या</th>
+                                    <th>ಸುಣ್ಣದ ಮಧ್ಯದ ದೋಣಿ</th>
+                                    <th>ಮೊಟ್ಟೆಯೊಡೆಯುವ ದಿನಾಂಕ</th>
+                                    </tr>
+                                  {% for farm_data in form2_match %}
+                                  <tr>
+                                    <td>{{farm_data.Andipunj_count}}</td>
+                                    <td>{{farm_data.center_name}}</td>
+                                    <td>{{farm_data.hatching_date}}</td>
+                                    </tr>{% endfor %}
+                            </table>
+                          </div>
+                        </div>
+                        <!-- /.card -->
+                        <div class="row">
+                      <div class="col-12">
+                        <div class="card">
+                          <div class="card-header bg-light">
+                            <h3 class="card-title text-bold">
+                               ನಿಧಿ ಉತ್ಪಾದನೆಯ ಮಾರಾಟದ ವಿವರಗಳು
+                            </h3>
+                          </div>
+                          <!-- /.card-header -->
+                          <div class="card-body table table-responsive">
+                            <table class="table text table-borderless">
+                                <tr>
+                                  <th>ಖಜಾನೆ ಮಾರುಕಟ್ಟೆ ದೋಣಿ</th>
+                                  <th>ಸ್ವೀಕೃತಿ ಸಂಖ್ಯೆ</th>
+                                  <th>ದಿನಾಂಕ</th>
+                                  <th>ಕೆಜಿಯಲ್ಲಿ ಉತ್ತಮ ಕೋಶಗಳ ತೂಕ.</th>
+                                </tr>
+                                {% for farm_data in form3_match %}
+                                <tr>
+                                  <td> {{farm_data.kosh_bajarpeth_name}} </td>
+                                  <td> {{farm_data.pavti_no}} </td>
+                                  <td>{{farm_data.date}}</td>
+                                  <td>{{farm_data.good_kosh_kg}}</td>
+                                </tr>{% endfor %}
+                                  <tr>
+                                    <th>ಇಟಾರ್ ಕೋಶ್ (ಡಬಲ್/ದಗಲ್/ಪೊಚಾಟ್) ಕೆ.ಜಿ.</th>
+                                    <th>ಉತ್ತಮ ಜೀವಕೋಶಗಳ ಪ್ರತಿ ಕೆಜಿ ದರ.</th>
+                                    <th>ಎಕುನ್ ಕೋಶ್ ಕೆ.ಜಿ.</th>
+                                    <th>ಘಟಕದ ಮೊತ್ತ</th>
+                                  </tr>
+                                  {% for farm_data in form3_match %}
+                                  <tr>
+                                    <td>{{farm_data.other_kosh_kg}}</td>
+                                    <td>{{farm_data.good_kosh_rate_kg}}</td>
+                                    <td>{{farm_data.total_kosh_kg}}</td>
+                                    <td>{{farm_data.total_kosh_amount}}</td>
+                                  </tr>{% endfor %}
+                            </table>
+                          </div>
+                        </div>
+                        <!-- /.card -->
+                        <div class="row">
+                      <div class="col-12">
+                        <div class="card">
+                          <div class="card-header bg-light">
+                            <h3 class="card-title text-bold">
+                               कोष अनुदान  वितरण तपशील
+                            </h3>
+                          </div>
+                          <!-- /.card-header -->
+                          <div class="card-body table table-responsive">
+                            <table class="table text-pos-right table-borderless">
+                                <tr>
+                                  <th>ಸರಾಸರಿ ಉತ್ಪಾದನೆ ಕೆಜಿ</th>
+                                  <th>ಸಬ್ಸಿಡಿ ಕಂಟೇನರ್ ತೂಕ ಕೆ.ಜಿ.</th>
+                                  <th>ಪಾವತಿಸಬೇಕಾದ ಅನುದಾನದ ಮೊತ್ತ ರೂ.</th>
+                                </tr>
+                                {% for farm_data in form4_match %}
+                                <tr>
+                                  <td> {{farm_data.sarasari_kosh_kg}} </td>
+                                  <td> {{farm_data.good_kosh_kg}} </td>
+                                  <td>{{farm_data.good_kosh_rate}}</td>
+                                </tr>{% endfor %}
+                            </table>
+                          </div>
+                        </div>
+                        <!-- /.card -->
+                        <div class="col-md-1 no-print">
+                          <a class="btn btn-success mb-3 ml-2 btn-block" onclick="window.print()"><i class="fas fa-print"></i> Print</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                    
+                    {% endif %}
+                    </form>
+                </div>
+              </div>
+            </div>
+            <!-- Card 1 End-->
+            </div>
+  {% endblock body %}

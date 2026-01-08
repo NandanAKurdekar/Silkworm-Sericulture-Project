@@ -1,0 +1,389 @@
+{% extends 'master.html' %} {% block body %}
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+  <!-- Content Header (Page header) -->
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1 class=""><b></b></h1>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item">
+              <a href=" {% url 'index' %} ">Home</a>
+            </li>
+            <li class="breadcrumb-item active">ಹೊಸ ರೈತರ ನೋಂದಣಿ</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <!-- /.container-fluid -->
+  </section>
+  <!-- Main content -->
+  <section class="content">
+    <div class="container-fluid">
+            {% if messages %} {% include 'message_alert.html' %} {% endif %}
+
+      <!-- SELECT2 EXAMPLE -->
+      <form action=" {% url 'registration' %} " method="post">
+        {% csrf_token %}
+        <div class="card card-primary">
+          <div class="card-header">
+            <h2 class="card-title"><b>ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ</b></h2>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body">
+            <div class="row">
+              <div class="col-12">
+                <div class="row">
+                  <div class="col-12 col-md-3">
+                    <label for="farmer_name">ಕೃಷಿ ದೋಣಿ</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="farmer_name"
+                      name="farmer_name"
+                      placeholder="ಉದಾ. ಭೀಮರಾವ್ ಕಿಸಾನ್ ಚವಾಣ್"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <div class="form-group">
+                      <label for="address">ಶೇತ್ಕಾರ್ಯಚ ಪತ್ರ</label>
+                      <textarea
+                        class="form-control"
+                        rows="2"
+                        name="address"
+                        id="address"
+                        placeholder="ಶೆಟ್ಕಾರ್ಯಾಚ ಪತ್ರ ಉದಾ. At. CIDCO N-4 Aurangabad"
+                        required
+                      ></textarea>
+                    </div>
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-2">
+                    <label for="Gender">ಲಿಂಗ</label>
+                    <div class="form-group">
+                      <select
+                        class="form-control select2bs4"
+                        data-placeholder="Select a Gender"
+                        style="width: 100%"
+                        name="gender"
+                        id="gender"
+                        required
+                      >
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ</option>
+                        <option>ಪುರುಷ</option>
+                        <option>ಮಹಿಳೆ</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-1"></div>
+                </div>
+                <div class="row">
+                  <div class="col-12 col-md-3">
+                    <label for="religion">ಧರ್ಮ</label>
+                    <div class="form-group">
+                      <select
+                        class="form-control select2bs4"
+                        data-placeholder="Select a Religion"
+                        style="width: 100%"
+                        name="religion"
+                        id="religion"
+                        required
+                      >
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ</option>
+                        <option>Hindu</option>
+                        <option>Buddhist</option>
+                        <option>Christian</option>
+                        <option>Jain</option>
+                        <option>Muslim</option>
+                        <option>Parsi</option>
+                        <option>Sikh</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="Caste">ಜಾತಿ ವರ್ಗ</label>
+                    <div class="form-group">
+                      <select
+                        class="form-control select2bs4"
+                        data-placeholder="Select a Caste"
+                        style="width: 100%"
+                        name="caste"
+                        id="caste"
+                        required
+                      >
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ</option>
+                        <option>General</option>
+                        <option>(OBC) Other Backward Class</option>
+                        <option>(SBC) Special Backward Class</option>
+                        <option>(SC) Scheduled Caste</option>
+                        <option>(ST) Scheduled Tribe</option>
+                        <option>(VJNT) Vimukt Jat Nomadic Tribe</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="State">ರಾಜ್ಯ</label>
+                    <div class="form-group">
+                      <select
+                        class="form-control select2bs4"
+                        data-placeholder="Select a State"
+                        style="width: 100%"
+                        name="state"
+                        id="state"
+                        required
+                      >
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ</option>
+                        <option>Karnataka</option>
+                        <option>Maharashtra</option>
+                        <option>Goa</option>
+                        <option>Andhrapradesh</option>
+                        <option>Sikkim</option>
+                        <option>Punjab</option>
+                        <option>Bihar</option>
+                      </select>
+                    </div>
+                  </div>
+                <div class="row">
+                  <div class="col-12 col-md-3">
+                    <label for="District">ಜಿಲ್ಲೆ</label>
+                    <div class="form-group">
+                      <select
+                        class="form-control select2bs4"
+                        data-placeholder="Select a District"
+                        style="width: 100%"
+                        name="district"
+                        id="district"
+                        required
+                      >
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ</option>
+                        <option>Davanagere</option>
+                        <option>Bengaluru</option>
+                        <option>Mysuru</option>
+                        <option>Ballary</option>
+                        <option>Haveri</option>
+                        <option>Raichur</option>
+                        <option>Bidar</option>
+                        <option>Hassan</option>
+                        <option>Shimogga</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="Taluka">ತಾಲೂಕು</label>
+                    <div class="form-group">
+                      <select
+                        class="form-control select2bs4"
+                        data-placeholder="Select a District"
+                        style="width: 100%"
+                        name="taluka"
+                        id="taluka"
+                        required
+                      >
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ</option>
+                        <option>Davangere</option>
+                        <option>Harihara</option>
+                        <option>Channagiri</option>
+                        <option>Haveri</option>
+                        <option>Shivamogga</option>
+                        <option>Badravati</option>
+                        <option>Bengaluru</option>
+                        <option>Ballary</option>
+                        <option>Raichur</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="Village">ಗ್ರಾಮ</label>
+                    <div class="form-group">
+                      <select
+                        class="form-control select2bs4"
+                        data-placeholder="Select a District"
+                        style="width: 100%"
+                        name="village"
+                        id="village"
+                        required
+                      >
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ</option>
+                        <option>Tholunse</option>
+                        <option>Ramanagara</option>
+                        <option>Davangere</option>
+                        <option>Shendra</option>
+                        <option>Nipani</option>
+                        <option>Garkheda</option>
+                        <option>Adgaon</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-md-3 form-group">
+                    <label for="pincode">ಪಿನ್</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="pincode"
+                      id="pincode"
+                      required
+                      placeholder="ಪಿನ್ - 431007"
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-md-3 form-group">
+                    <label for="mob">ದೂರವಾಣಿ ಸಂಖ್ಯೆ</label>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      name="phone"
+                      id="phone"
+                      minlength="10"
+                      maxlength="13"
+                      pattern="+91[7-9]{2}-[0-9]{3}-[0-9]{4}"
+                      value="+91"
+                      placeholder="ದೂರವಾಣಿ ಸಂಖ್ಯೆ - 9019312676"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /.card -->
+        <!-- /.card 2 -->
+        <div class="card card-primary">
+          <div class="card-header">
+            <h2 class="card-title"><b>ಟುಟಿಚಿ ಫಾರ್ಮ್ ವಿವರಗಳು</b></h2>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body">
+            <div class="row">
+              <div class="col-12">
+                <div class="row">
+                  <div class="col-12 col-md-3">
+                    <label for="RegistrationNo">ನೋಂದಣಿ ಸಂಖ್ಯೆ</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="registration_no"
+                      name="registration_no"
+                      placeholder="01"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="Mulberry Year">ತುಟಿ ಕೃಷಿ ವರ್ಷ</label>
+                    <div class="form-group">
+                      <input
+                        type="date"
+                        class="form-control"
+                        name="year"
+                        id="year"
+                        required
+                        placeholder="12-20-2011"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="RegistrationReceipt"
+                      >ತುಟಿ ಪ್ಲಾಂಟೇಶನ್ ನೋಂದಣಿ ಶುಲ್ಕ ಠೇವಣಿ ರಸೀದಿ ಸಂಖ್ಯೆ.</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="receipt_no"
+                      name="receipt_no"
+                      placeholder="152"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                </div>
+                <div class="row">
+                  <div class="col-12 col-md-3">
+                    <label for="Area">ಬೆಳೆಯುವ ಪ್ರದೇಶ (ಎಕರೆ, ಎಕರೆ).</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="area"
+                      id="area"
+                      placeholder="2 ಎಕರೆ ಅಥವಾ 100 ಗೊಂಚಲುಗಳು"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="Survey No">ಶೆಟ್ ಸರ್ವೆ ಸಂಖ್ಯೆ</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="survey_no"
+                      id="survey_no"
+                      placeholder="ಸರ್ವೆ ಸಂಖ್ಯೆ - 254"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="Mulberry type">ತುಟಿಚೆ ವಾನ್/ಜಾತಿ</label>
+                    <div class="form-group">
+                      <select
+                        class="form-control select2bs4"
+                        data-placeholder="Select a type"
+                        style="width: 100%"
+                        name="plant_caste"
+                        id="plant_caste"
+                        required
+                      >
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ</option>
+                        <option>Black Mulberry</option>
+                        <option>Red Mulberry</option>
+                        <option>Morus Alba</option>
+                        <option>Morus serrata</option>
+                        <option>Morus Australias</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /.card 2 -->
+        <br />
+
+        <div class="row">
+          <div class="col-md-5"></div>
+          <div class="col-md-1">
+            <input
+              type="submit"
+              class="btn btn-block btn-success"
+              value="ಪ್ರಯತ್ನಗಳನ್ನು ಮಾಡಿ"
+            />
+          </div>
+          <div class="col-md-1"></div>
+          <br />
+          <div class="col-md-1">
+            <input
+              type="reset"
+              class="btn btn-block btn-danger"
+              value="ರದ್ದುಗೊಳಿಸಲಾಗುತ್ತದೆ"
+            />
+          </div>
+        </div>
+      </form>
+      <br />
+      <br />
+    </div>
+  </section>
+</div>
+{% endblock body %}

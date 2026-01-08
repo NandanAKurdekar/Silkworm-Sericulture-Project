@@ -1,0 +1,311 @@
+{% extends 'master.html' %} {% block body %}
+{% load static %}
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+  <!-- Content Header (Page header) -->
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h1><b></b></h1>
+        </div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item">
+              <a href=" {% url 'index' %} ">Home</a>
+            </li>
+            <li class="breadcrumb-item active">ಅಂಡಾಣು/ಚಾಕಿ ಹಂಚಿಕೆ ನೋಂದಣಿ ನಮೂನೆ</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <!-- /.container-fluid -->
+  </section>
+
+  <!-- Main content -->
+  <section class="content">
+    <div class="container-fluid">
+      {% if messages %} {% include 'message_alert.html' %} {% endif %}
+      <form action=" {% url 'Form2' %} " method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <!-- /.card 2 Start -->
+        <div class="card card-primary">
+          <div class="card-header">
+            <h2 class="card-title"><b>ರೈತರ ನೋಂದಣಿ ವಿವರಗಳು</b></h2>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body">
+            <div class="row">
+              <div class="col-12">
+                <div class="row">
+                  <div class="col-12 col-md-3">
+                    <label for="ovipositor">ರೈತರ ನೋಂದಣಿ ಸಂಖ್ಯೆ</label>
+                    <div class="form-group">
+                      <select
+                        class="form-control select2bs4"
+                        data-placeholder="Select a type"
+                        style="width: 100%"
+                        id="Reg_no"
+                        name="Reg_no"
+                        required
+                      >
+                        <option disabled selected>
+                          ರೈತರ ನೋಂದಣಿ ಸಂಖ್ಯೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ
+                        </option>
+                        {% for results in reg_no %}
+                        <option>{{ results.id }}</option>
+                        {% endfor %}
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="name">ಕೃಷಿ ದೋಣಿ</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="name"
+                      name="name"
+                      disabled
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="name">ಶೆಟ್ಕಾರ್ಯಾಚ ಪತ್ರ</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="address"
+                      name="address"
+                      disabled
+                    />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-12 col-md-3">
+                    <label for="village">ಗ್ರಾಮ</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="village"
+                      name="village"
+                      disabled
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="taluka">ತಾಲೂಕು</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="taluka"
+                      name="taluka"
+                      disabled
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="district">ಜಿಲ್ಲೆ</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="district"
+                      name="district"
+                      disabled
+                    />
+                  </div>
+                </div>
+                <br />
+                <div class="row">
+                  <div class="col-12 col-md-3">
+                    <label for="state">ರಾಜ್ಯ</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="state"
+                      name="state"
+                      disabled
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="plant_areaear">ತುಟಿ ನೆಡುವ ಪ್ರದೇಶ ಎಕರೆ</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="plant_area"
+                      name="plant_area"
+                      disabled
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="plant_year">ತುಟ್ಟಿ ನೆಟ್ಟ ವರ್ಷ</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="plant_year"
+                      name="plant_year"
+                      disabled
+                    />
+                  </div>
+                </div>
+                <br />
+                <hr />
+                <div class="card card-primary">
+                <div class="card-header">
+                  <h2 class="card-title">
+                    <b>ಆಂಡಿಪುಂಜ್/ಚಾಕಿ ಹಂಚಿಕೆ ನೋಂದಣಿ ನಮೂನೆ</b>
+                  </h2>
+                </div>
+                <br />
+                <br>
+                <div class="card-body">
+                <div class="row">
+                  <div class="col-12 col-md-3">
+                    <label for="grenache_boat">ಗ್ರೆನಾಚ್ ದೋಣಿ</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="grenache_boat"
+                      name="grenache_boat"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="cacoon_acknowledgment_number"
+                      >ಮೊಟ್ಟೆಯ ದ್ರವ್ಯರಾಶಿ ರಶೀದಿ ಸಂಖ್ಯೆ</label
+                    >
+                    <input
+                      type="number"
+                      id="cacoon_acknowledgment_number"
+                      name="cacoon_acknowledgment_number"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="date">ದಿನಾಂಕ</label>
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="date"
+                      name="date"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                </div>
+                <br />
+                <div class="row">
+                  <div class="col-12 col-md-3">
+                    <label for="ovipositor">ಅಂಡಾಣು ಜಾತಿ</label>
+                    <div class="form-group">
+                      <select
+                        class="form-control select2bs4"
+                        data-placeholder="Select a type"
+                        style="width: 100%"
+                        id="ovipositor"
+                        name="ovipositor"
+                        required
+                      >
+                        <option value="">ಆಯ್ಕೆ ಮಾಡಿ</option>
+                        <option>Black Mulberry</option>
+                        <option>Red Mulberry</option>
+                        <option>Morus Alba</option>
+                        <option>Morus serrata</option>
+                        <option>Morus Australias</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="ovipositor_number">ಅಂಡಾಣು ಸಂಖ್ಯೆ</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="ovipositor_number"
+                      name="ovipositor_number"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="chalky_centre_boat">ಸುಣ್ಣದ ಮಧ್ಯದ ದೋಣಿ</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="chalky_centre_boat"
+                      name="chalky_centre_boat"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-12 col-md-3">
+                    <label for="hatching_date">ಮೊಟ್ಟೆಯೊಡೆಯುವ ದಿನಾಂಕ</label>
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="hatching_date"
+                      name="hatching_date"
+                      placeholder="hatching_date 20-2-2019"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-1"></div>
+                  <div class="col-12 col-md-3">
+                    <label for="cacoon_image">ಕೋಕೂನ್ ಚಿತ್ರ</label>
+                    <input
+                      type="file"
+                      class="form-control"
+                      name="cacoon_image"
+                      accept="image/*"
+                      onchange="loadFile(event)"
+                      placeholder="Browse"
+                      required
+                    />
+                        <img id="cacoon_image">
+                  </div>
+			</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /.card 2 -->
+        <br />
+        <div class="row">
+          <div class="col-md-5"></div>
+          <div class="col-md-1">
+            <input
+              type="submit"
+              class="btn btn-block btn-success"
+              value="ಪ್ರಯತ್ನಗಳನ್ನು ಮಾಡಿ"
+            />
+          </div>
+          <div class="col-md-1"></div>
+          <br />
+          <div class="col-md-1">
+            <input
+              type="reset"
+              class="btn btn-block btn-danger"
+              value="ರದ್ದುಮಾಡು"
+            />
+          </div>
+        </div>
+      </form>
+      <br />
+      <br />
+    </div>
+  </section>
+</div>
+
+{% endblock body %}
+
+
